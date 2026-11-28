@@ -1,0 +1,1 @@
+import{o as s,c as a,w as o,G as t,i as c}from"./index-DiqQm35k.js";const e=(s,a)=>{const o=s.__vccOpts||s;for(const[t,c]of a)o[t]=c;return o};const n=e({},[["render",function(e,n){const r=c;return s(),a(r,{class:"card"},{default:o(()=>[t(e.$slots,"default",{},void 0,!0)]),_:3})}],["__scopeId","data-v-4eadaae1"]]);export{e as _,n as a};

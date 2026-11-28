@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ChinaCiv · 六边形渲染性能原型（100 格 vs 全网格）</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1020;color:#cfe3ff;
+    font-family:"PingFang SC","Hiragino Sans GB",monospace;overflow:hidden}
+  #game{height:100vh}
+  .brand{position:fixed;left:10px;bottom:8px;font-size:12px;color:#5c6f8a;z-index:10}
+  .links{position:fixed;right:10px;bottom:8px;font-size:12px;color:#5c6f8a;z-index:10}
+  .links a{color:#9fe6ff}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div class="brand">ChinaCiv 六边形原型 · RenderTexture 烘焙模式（Graphics 一次绘制→烘焙静态层）</div>
+<div class="links">
+  <a href="./index.html?full=1">全网格模式 (?full=1)</a> ·
+  <a href="./index.html">100 格原型</a>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
