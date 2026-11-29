@@ -3,7 +3,9 @@
 import * as Phaser from '../vendor/phaser.esm.min.js';
 import BootScene from './scenes/BootScene.js';
 import HexMapScene from './scenes/HexMapScene.js';
+import EvolutionScene from './scenes/EvolutionScene.js';
 import { LENSES, cssColor } from './yields.js';
+import { initGameHUD } from './game/hud.js';
 
 const $ = (id) => document.getElementById(id);
 const lensBar = $('lens-bar');
@@ -299,8 +301,22 @@ const config = {
   parent: 'game',
   backgroundColor: '#070c16',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootScene, HexMapScene],
+  scene: [BootScene, HexMapScene, EvolutionScene],
 };
 
 window.__phaserGame = new Phaser.Game(config);
 setActiveLens('composite');
+
+// ---- S4-PLUS：文明演化模式（游戏 HUD 独立模块，与观察模式互斥切换） ----
+initGameHUD({
+  onEnterGame() {
+    // 进游戏：隐藏观察态面板
+    panel.hidden = true;
+    document.getElementById('legend').style.display = 'none';
+    document.getElementById('jumps').style.display = 'none';
+  },
+  onExitGame() {
+    document.getElementById('legend').style.display = '';
+    document.getElementById('jumps').style.display = '';
+  },
+});

@@ -1,0 +1,18 @@
+{
+  "name": "chinaciv",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ChinaCiv 中国文明数据版 — 25km 六边形 × 3400+ 县级数据文明游戏（对标 usaciv）",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 tools/serve.py",
+    "start": "python3 tools/serve.py",
+    "build": "node tools/build_yields.mjs",
+    "test": "node --test tests/",
+    "smoke": "node tools/browser_smoke.js",
+    "test:hex": "python3 tools/serve.py --open-hex"
+  },
+  "dependencies": {
+    "phaser": "3.87.0"
+  }
+}
